@@ -1,9 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { ProcessingResult, ImageRect } from '../types';
-
-function getAmazonProductUrl(asin: string): string {
-  return `https://www.amazon.co.jp/dp/${asin}`;
-}
+import { getAmazonProductUrl } from '../lib/productLinks';
 
 interface ResultViewProps {
   result: ProcessingResult;

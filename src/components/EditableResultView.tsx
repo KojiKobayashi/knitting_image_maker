@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback, useMemo, useReducer } from 'r
 import { useTranslation } from 'react-i18next';
 import type { ProcessingResult, YarnColor, ColorCount, ImageRect, KnittingSettings } from '../types';
 import { cellStartX, cellStartY, renderCellGridToBlob, renderCellGridWithNumbersToBlob } from '../lib/imageProcessor';
+import { getAmazonProductUrl } from '../lib/productLinks';
 
 // ─── CSV download helpers ─────────────────────────────────────────────────────
 
@@ -167,10 +168,6 @@ interface ResultViewProps {
   rect?: ImageRect | null;
   imageSize?: { width: number; height: number } | null;
   onBackToRectSelect?: () => void;
-}
-
-function getAmazonProductUrl(asin: string): string {
-  return `https://www.amazon.co.jp/dp/${asin}`;
 }
 
 // ─── EditableResultView (view mode + edit mode toggle) ─────────────────────────
